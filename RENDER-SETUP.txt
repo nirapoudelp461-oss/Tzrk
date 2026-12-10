@@ -1,0 +1,15 @@
+TZR GUILD BOT — RENDER DEPLOYMENT
+
+1. Upload this ZIP to a GitHub repository (keep the TZR folder contents at repository root, or set the Render Root Directory to TZR).
+2. Create a Render Web Service from the repository.
+3. Build Command: pip install -r requirements.txt
+4. Start Command: python main.py --render
+5. No service-account JSON, encryption key, Firebase environment variables, or bot-generation environment variables are required.
+6. In Firebase Console → Realtime Database → Rules, paste the contents of FIREBASE_DATABASE_RULES.json and publish. This one-time rules step is required for authenticated database reads/writes.
+7. In Firebase Console → Authentication → Sign-in method, enable Email/Password.
+8. Open the deployed site and register. The first successful registration claims the single admin slot; later registrations are normal users.
+
+IMPORTANT
+- The Firebase web API key is public configuration, not an admin credential. The database rules enforce the one-time first-admin claim and per-user profile access.
+- This package uses Firebase Authentication and stores each user's account profile in Realtime Database. Existing bot automation code and its guest-generation workflow are retained. Guest generation still depends on the upstream game service being reachable and accepting the requests; it cannot be guaranteed by a packaging change.
+- Render's filesystem can be ephemeral. This build does not use a Firebase service account to back up private bot tokens/accounts.
